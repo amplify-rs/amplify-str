@@ -188,5 +188,6 @@ use amplify::s;
 
 const IDENT: AsciiStr<'static, AlphaUnderscore, AlphaNumUnderscore> =
     astr!("my_field_1", AlphaUnderscore, AlphaNumUnderscore);
-let bounded: TinyAscii<AlphaUnderscore, AlphaNumUnderscore> = tiny_ascii!("my_field_1");
+let bounded: TinyAscii<AlphaUnderscore, AlphaNumUnderscore> =
+    tiny_ascii!("my_field_1", AlphaUnderscore, AlphaNumUnderscore);
 ```

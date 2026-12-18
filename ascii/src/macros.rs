@@ -110,6 +110,6 @@ macro_rules! astr {
 #[macro_export]
 macro_rules! ascii {
     ($($tt:tt)+) => {
-        $crate::AsciiString::from($crate::astr!($($tt)+))
+        <$crate::AsciiString<_, _> as ::core::convert::From<_>>::from($crate::astr!($($tt)+))
     };
 }

@@ -21,6 +21,7 @@ use alloc::boxed::Box;
 use alloc::collections::TryReserveError;
 use alloc::rc::Rc;
 use alloc::string::String;
+#[cfg(target_has_atomic = "ptr")]
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::borrow::Borrow;
@@ -283,6 +284,17 @@ impl<C: AsciiCharset, Rest: AsciiCharset> AsciiString<C, Rest> {
     #[inline]
     pub fn first(&self) -> Option<C> {
         self.as_ascii_str().first()
+    }
+
+    /// Replaces the leading character with `ch` in place without reallocating, returning the
+    /// previous leading character, or `None` if empty.
+    #[inline]
+    pub fn set_first(&mut self, ch: C) -> Option<C> {
+        let prev = self.first()?;
+        let buf = [ch.as_byte()];
+        let repl = core::str::from_utf8(&buf).unwrap_or_else(|_| unreachable!());
+        self.s.replace_range(0..1, repl);
+        Some(prev)
     }
 
     /// Returns the character at `index` as an unrestricted [`AsciiChar`], or `None` if out of
@@ -651,6 +663,7 @@ impl<C: AsciiCharset, Rest: AsciiCharset> TryFrom<Rc<str>> for AsciiString<C, Re
     }
 }
 
+#[cfg(target_has_atomic = "ptr")]
 impl<C: AsciiCharset, Rest: AsciiCharset> TryFrom<Arc<str>> for AsciiString<C, Rest> {
     type Error = AsciiError;
 
@@ -707,6 +720,7 @@ impl<C: AsciiCharset, Rest: AsciiCharset> From<AsciiString<C, Rest>> for Rc<str>
     }
 }
 
+#[cfg(target_has_atomic = "ptr")]
 impl<C: AsciiCharset, Rest: AsciiCharset> From<AsciiString<C, Rest>> for Arc<str> {
     #[inline]
     fn from(value: AsciiString<C, Rest>) -> Self {
@@ -909,6 +923,10 @@ mod tests {
     fn heterogeneous_mutations_and_leading_char_invariants() {
         let mut ident: AsciiString<AlphaUpper, AlphaNum> = ascii!("A1b", AlphaUpper, AlphaNum);
         assert_eq!(ident.first(), Some(AlphaUpper::A));
+        assert_eq!(ident.set_first(AlphaUpper::Z), Some(AlphaUpper::A));
+        assert_eq!(ident, "Z1b");
+        assert_eq!(ident.set_first(AlphaUpper::A), Some(AlphaUpper::Z));
+        assert_eq!(ident, "A1b");
 
         // Removing index 0 when index 1 ('1') is disallowed in `AlphaUpper` fails and leaves "A1b" intact.
         assert_eq!(
@@ -974,14 +992,17 @@ mod tests {
         let boxed: Box<str> = Box::from("foo_1");
         let s = AsciiString::<AlphaUnderscore, AlphaNumUnderscore>::try_from(boxed).unwrap();
         let rc: Rc<str> = Rc::from(s.clone());
-        let arc: Arc<str> = Arc::from(s.clone());
+        #[cfg(target_has_atomic = "ptr")]
+        {
+            let arc: Arc<str> = Arc::from(s.clone());
+            assert_eq!(
+                AsciiString::<AlphaUnderscore, AlphaNumUnderscore>::try_from(arc).unwrap(),
+                "foo_1"
+            );
+        }
         let cow: Cow<'_, str> = Cow::from(s);
         assert_eq!(
             AsciiString::<AlphaUnderscore, AlphaNumUnderscore>::try_from(rc).unwrap(),
-            "foo_1"
-        );
-        assert_eq!(
-            AsciiString::<AlphaUnderscore, AlphaNumUnderscore>::try_from(arc).unwrap(),
             "foo_1"
         );
         assert_eq!(

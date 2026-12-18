@@ -85,6 +85,27 @@ macro_rules! impl_try_from_stringly {
     };
 }
 
+#[cfg(all(feature = "alloc", target_has_atomic = "ptr"))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __impl_try_from_stringly_arc {
+    ($type:ty) => {
+        $crate::impl_try_from_stringly! {
+            $type,
+            $crate::alloc::sync::Arc<str>,
+            $crate::alloc::sync::Arc<$crate::alloc::string::String>,
+            $crate::alloc::sync::Arc<$crate::alloc::borrow::Cow<'_, str>>,
+        }
+    };
+}
+
+#[cfg(not(all(feature = "alloc", target_has_atomic = "ptr")))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __impl_try_from_stringly_arc {
+    ($type:ty) => {};
+}
+
 #[cfg(feature = "alloc")]
 #[doc(hidden)]
 #[macro_export]
@@ -100,10 +121,8 @@ macro_rules! __impl_try_from_stringly_alloc {
             $crate::alloc::rc::Rc<str>,
             $crate::alloc::rc::Rc<$crate::alloc::string::String>,
             $crate::alloc::rc::Rc<$crate::alloc::borrow::Cow<'_, str>>,
-            $crate::alloc::sync::Arc<str>,
-            $crate::alloc::sync::Arc<$crate::alloc::string::String>,
-            $crate::alloc::sync::Arc<$crate::alloc::borrow::Cow<'_, str>>,
         }
+        $crate::__impl_try_from_stringly_arc!($type);
     };
 }
 
@@ -199,6 +218,37 @@ macro_rules! impl_into_stringly {
     };
 }
 
+#[cfg(all(feature = "alloc", target_has_atomic = "ptr"))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __impl_into_stringly_arc {
+    ($type:ty) => {
+        $crate::impl_into_stringly! {
+            $type,
+            $crate::alloc::sync::Arc<str>,
+            $crate::alloc::sync::Arc<$crate::alloc::string::String>,
+        }
+
+        impl ::core::convert::From<$type>
+            for $crate::alloc::sync::Arc<$crate::alloc::borrow::Cow<'_, str>>
+        {
+            #[inline]
+            fn from(value: $type) -> Self {
+                $crate::alloc::sync::Arc::new($crate::alloc::borrow::Cow::Owned(
+                    $crate::alloc::string::ToString::to_string(&value),
+                ))
+            }
+        }
+    };
+}
+
+#[cfg(not(all(feature = "alloc", target_has_atomic = "ptr")))]
+#[doc(hidden)]
+#[macro_export]
+macro_rules! __impl_into_stringly_arc {
+    ($type:ty) => {};
+}
+
 #[cfg(feature = "alloc")]
 #[doc(hidden)]
 #[macro_export]
@@ -212,8 +262,6 @@ macro_rules! __impl_into_stringly_alloc {
             $crate::alloc::boxed::Box<$crate::alloc::string::String>,
             $crate::alloc::rc::Rc<str>,
             $crate::alloc::rc::Rc<$crate::alloc::string::String>,
-            $crate::alloc::sync::Arc<str>,
-            $crate::alloc::sync::Arc<$crate::alloc::string::String>,
         }
 
         impl ::core::convert::From<$type>
@@ -238,16 +286,7 @@ macro_rules! __impl_into_stringly_alloc {
             }
         }
 
-        impl ::core::convert::From<$type>
-            for $crate::alloc::sync::Arc<$crate::alloc::borrow::Cow<'_, str>>
-        {
-            #[inline]
-            fn from(value: $type) -> Self {
-                $crate::alloc::sync::Arc::new($crate::alloc::borrow::Cow::Owned(
-                    $crate::alloc::string::ToString::to_string(&value),
-                ))
-            }
-        }
+        $crate::__impl_into_stringly_arc!($type);
     };
 }
 
