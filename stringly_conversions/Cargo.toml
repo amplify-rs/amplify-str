@@ -1,19 +1,28 @@
 [package]
 name = "stringly_conversions"
-version = "0.1.1"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
 description = "A crate helping to convert to/from various representations of strings."
-authors = ["Martin Habovstiak <martin.habovstiak@gmail.com>"]
 keywords = ["macros", "try_from", "string", "no_std", "patterns"]
-categories = ["no-std", "rust-patterns"]
-repository = "https://github.com/rust-amplify/amplify-nostd"
-homepage = "https://github.com/rust-amplify"
-license = "MIT"
+categories = ["no-std", "no-std::no-alloc", "rust-patterns"]
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
 readme = "README.md"
-edition = "2018"
 
 [features]
-alloc = []
+default = []
+alloc = ["serde_str_helpers?/alloc"]
+serde_str_helpers = ["dep:serde_str_helpers"]
 
 [dependencies]
-serde_str_helpers = { version = "0.1", optional = true }
-paste = "1.0.1"
+serde_str_helpers = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,2 +1,75 @@
+[package]
+name = "amplify_str"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Umbrella crate for #![no_std] ASCII strings, character sets, stringly conversions, and serde helpers"
+keywords = ["ascii", "string", "charset", "serde", "no_std"]
+categories = ["data-structures", "encoding", "no-std", "no-std::no-alloc", "rust-patterns"]
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme = "README.md"
+
+[features]
+default = ["alloc"]
+alloc = [
+    "amplify_ascii/alloc",
+    "stringly_conversions/alloc",
+    "serde_str_helpers?/alloc",
+]
+std = [
+    "alloc",
+    "amplify_ascii/std",
+    "serde_core?/std",
+]
+serde = [
+    "dep:serde_core",
+    "dep:serde_str_helpers",
+    "amplify_ascii/serde",
+    "stringly_conversions/serde_str_helpers",
+]
+
+[dependencies]
+amplify_ascii = { workspace = true }
+serde_core = { workspace = true, optional = true }
+serde_str_helpers = { workspace = true, optional = true }
+stringly_conversions = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
+
 [workspace]
-members = ["num", "apfloat"]
+resolver = "3"
+members = [
+    ".",
+    "ascii",
+    "serde_str_helpers",
+    "stringly_conversions",
+]
+
+[workspace.package]
+version = "0.2.0"
+authors = ["Martin Habovstiak <martin.habovstiak@gmail.com>"]
+edition = "2024"
+rust-version = "1.100.0"
+repository = "https://github.com/rust-amplify/amplify-str"
+homepage = "https://github.com/rust-amplify"
+license = "MIT"
+
+[workspace.dependencies]
+amplify_ascii = { version = "0.2.0", path = "ascii", default-features = false }
+serde = { version = "1.0.220", default-features = false }
+serde_core = { version = "1.0.220", default-features = false }
+serde_json = "1.0"
+serde_str_helpers = { version = "0.2.0", path = "serde_str_helpers", default-features = false }
+stringly_conversions = { version = "0.2.0", path = "stringly_conversions", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
