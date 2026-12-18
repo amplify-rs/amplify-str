@@ -14,13 +14,13 @@ readme = "README.md"
 
 [features]
 default = ["alloc"]
-alloc = ["serde_str_helpers?/alloc"]
+alloc = ["amplify_serde?/alloc"]
 std = ["alloc", "serde_core?/std"]
-serde = ["dep:serde_core", "dep:serde_str_helpers"]
+serde = ["dep:serde_core", "dep:amplify_serde"]
 
 [dependencies]
 serde_core = { workspace = true, optional = true }
-serde_str_helpers = { workspace = true, optional = true }
+amplify_serde = { workspace = true, optional = true }
 
 [dev-dependencies]
 serde = { workspace = true, features = ["derive"] }

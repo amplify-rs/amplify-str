@@ -1,7 +1,7 @@
-# Serde string helpers
+# Amplify Serde
 
-[![crates.io](https://img.shields.io/crates/v/serde_str_helpers.svg)](https://crates.io/crates/serde_str_helpers)
-[![Docs](https://docs.rs/serde_str_helpers/badge.svg)](https://docs.rs/serde_str_helpers)
+[![crates.io](https://img.shields.io/crates/v/amplify_serde.svg)](https://crates.io/crates/amplify_serde)
+[![Docs](https://docs.rs/amplify_serde/badge.svg)](https://docs.rs/amplify_serde)
 ![Build](https://github.com/rust-amplify/amplify-str/actions/workflows/build.yml/badge.svg)
 ![Tests](https://github.com/rust-amplify/amplify-str/actions/workflows/test.yml/badge.svg)
 ![Lints](https://github.com/rust-amplify/amplify-str/actions/workflows/lint.yml/badge.svg)
@@ -22,13 +22,13 @@ When using `#[serde(try_from = "String")]` to deserialize a value that does not 
 
 `DeserBorrowStr` borrows `&str` from the input whenever possible, and only allocates (when `alloc` is enabled) if unescaping or buffering is necessary.
 
-## `#[serde(with = "serde_str_helpers")]`
+## `#[serde(with = "amplify_serde")]`
 
 The crate also provides `serialize` and `deserialize` functions for any type implementing `Display` and `FromStr`, formatting directly into the serializer via `Serializer::collect_str` and deserializing via `DeserBorrowStr`.
 
 ## MSRV
 
-Minimum Supported Rust Version is **1.85.0** (Rust 2024 Edition).
+Minimum Supported Rust Version is **1.100.0** (Rust 2024 Edition).
 
 ## License
 

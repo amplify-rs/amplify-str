@@ -6,10 +6,19 @@ version = 4
 name = "amplify_ascii"
 version = "0.2.0"
 dependencies = [
+ "amplify_serde",
  "serde",
  "serde_core",
  "serde_json",
- "serde_str_helpers",
+]
+
+[[package]]
+name = "amplify_serde"
+version = "0.2.0"
+dependencies = [
+ "serde",
+ "serde_core",
+ "serde_json",
 ]
 
 [[package]]
@@ -17,11 +26,20 @@ name = "amplify_str"
 version = "0.2.0"
 dependencies = [
  "amplify_ascii",
+ "amplify_serde",
+ "amplify_stringly",
  "serde",
  "serde_core",
  "serde_json",
- "serde_str_helpers",
- "stringly_conversions",
+]
+
+[[package]]
+name = "amplify_stringly"
+version = "0.2.0"
+dependencies = [
+ "amplify_serde",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -95,24 +113,6 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
-]
-
-[[package]]
-name = "serde_str_helpers"
-version = "0.2.0"
-dependencies = [
- "serde",
- "serde_core",
- "serde_json",
-]
-
-[[package]]
-name = "stringly_conversions"
-version = "0.2.0"
-dependencies = [
- "serde",
- "serde_json",
- "serde_str_helpers",
 ]
 
 [[package]]

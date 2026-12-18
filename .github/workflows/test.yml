@@ -24,10 +24,10 @@ jobs:
         run: cargo test -p amplify_ascii --no-default-features --features serde --no-fail-fast
       - name: Test amplify_str serde (no-alloc)
         run: cargo test -p amplify_str --no-default-features --features serde --no-fail-fast
-      - name: Test stringly_conversions alloc
-        run: cargo test -p stringly_conversions --no-default-features --features alloc --no-fail-fast
-      - name: Test stringly_conversions serde_str_helpers
-        run: cargo test -p stringly_conversions --no-default-features --features serde_str_helpers --no-fail-fast
+      - name: Test amplify_stringly alloc
+        run: cargo test -p amplify_stringly --no-default-features --features alloc --no-fail-fast
+      - name: Test amplify_stringly serde
+        run: cargo test -p amplify_stringly --no-default-features --features serde --no-fail-fast
       - name: Test all features
         run: cargo test --workspace --all-features --no-fail-fast
 

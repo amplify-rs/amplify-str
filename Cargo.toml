@@ -16,8 +16,8 @@ readme = "README.md"
 default = ["alloc"]
 alloc = [
     "amplify_ascii/alloc",
-    "stringly_conversions/alloc",
-    "serde_str_helpers?/alloc",
+    "amplify_stringly/alloc",
+    "amplify_serde?/alloc",
 ]
 std = [
     "alloc",
@@ -26,16 +26,16 @@ std = [
 ]
 serde = [
     "dep:serde_core",
-    "dep:serde_str_helpers",
+    "dep:amplify_serde",
     "amplify_ascii/serde",
-    "stringly_conversions/serde_str_helpers",
+    "amplify_stringly/serde",
 ]
 
 [dependencies]
 amplify_ascii = { workspace = true }
 serde_core = { workspace = true, optional = true }
-serde_str_helpers = { workspace = true, optional = true }
-stringly_conversions = { workspace = true }
+amplify_serde = { workspace = true, optional = true }
+amplify_stringly = { workspace = true }
 
 [dev-dependencies]
 serde = { workspace = true, features = ["derive"] }
@@ -49,8 +49,8 @@ resolver = "3"
 members = [
     ".",
     "ascii",
-    "serde_str_helpers",
-    "stringly_conversions",
+    "serde",
+    "stringly",
 ]
 
 [workspace.package]
@@ -67,8 +67,8 @@ amplify_ascii = { version = "0.2.0", path = "ascii", default-features = false }
 serde = { version = "1.0.220", default-features = false }
 serde_core = { version = "1.0.220", default-features = false }
 serde_json = "1.0"
-serde_str_helpers = { version = "0.2.0", path = "serde_str_helpers", default-features = false }
-stringly_conversions = { version = "0.2.0", path = "stringly_conversions", default-features = false }
+amplify_serde = { version = "0.2.0", path = "serde", default-features = false }
+amplify_stringly = { version = "0.2.0", path = "stringly", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

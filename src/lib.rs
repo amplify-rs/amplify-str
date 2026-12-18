@@ -22,8 +22,8 @@
 //! - [`ascii`](mod@ascii) (`amplify_ascii`) and root `no_std` ASCII types/macros:
 //!   [`AsciiCharset`], [`AsciiChar`], [`AsciiPrintable`], all 23 restricted ASCII subset enums,
 //!   [`AsciiStr`], [`astr!`], [`InvalidAsciiChar`], and [`AsciiError`].
-//! - [`stringly_conversions`]: Declarative macros implementing `TryFrom` and `From` across
-//!   standard string representations.
+//! - [`stringly`](mod@stringly) (`amplify_stringly`): Declarative macros implementing `TryFrom` and
+//!   `From` across standard string representations.
 #![cfg_attr(
     feature = "alloc",
     doc = "- [`AsciiString`], [`FromAsciiError`], [`ascii!`](macro@ascii), and [`s!`] *(feature `alloc`, enabled by default)*: Owned ASCII strings and `String` constructor macros."
@@ -34,11 +34,11 @@
 )]
 #![cfg_attr(
     feature = "serde",
-    doc = "- [`serde_str_helpers`] *(feature `serde`)*: Zero-copy / minimal-allocation `DeserBorrowStr` and `#[serde(with = \"...\")]` helpers."
+    doc = "- [`serde`](mod@serde) (`amplify_serde`) *(feature `serde`)*: Zero-copy / minimal-allocation `DeserBorrowStr` and `#[serde(with = \"...\")]` helpers."
 )]
 #![cfg_attr(
     not(feature = "serde"),
-    doc = "- `serde_str_helpers` *(feature `serde`)*: Zero-copy / minimal-allocation `DeserBorrowStr` and `#[serde(with = \"...\")]` helpers."
+    doc = "- `serde` (`amplify_serde`) *(feature `serde`)*: Zero-copy / minimal-allocation `DeserBorrowStr` and `#[serde(with = \"...\")]` helpers."
 )]
 #![no_std]
 
@@ -54,5 +54,5 @@ mod macros;
 pub use amplify_ascii as ascii;
 pub use amplify_ascii::*;
 #[cfg(feature = "serde")]
-pub use serde_str_helpers;
-pub use stringly_conversions;
+pub use amplify_serde as serde;
+pub use amplify_stringly as stringly;

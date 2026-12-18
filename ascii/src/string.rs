@@ -674,13 +674,13 @@ impl<C: AsciiCharset, Rest: AsciiCharset> TryFrom<Arc<str>> for AsciiString<C, R
 }
 
 #[cfg(feature = "serde")]
-impl<C: AsciiCharset, Rest: AsciiCharset> TryFrom<serde_str_helpers::DeserBorrowStr<'_>>
+impl<C: AsciiCharset, Rest: AsciiCharset> TryFrom<amplify_serde::DeserBorrowStr<'_>>
     for AsciiString<C, Rest>
 {
     type Error = AsciiError;
 
     #[inline]
-    fn try_from(value: serde_str_helpers::DeserBorrowStr<'_>) -> Result<Self, Self::Error> {
+    fn try_from(value: amplify_serde::DeserBorrowStr<'_>) -> Result<Self, Self::Error> {
         Self::try_from(Cow::from(value))
     }
 }
@@ -730,11 +730,11 @@ impl<C: AsciiCharset, Rest: AsciiCharset> From<AsciiString<C, Rest>> for Arc<str
 
 #[cfg(feature = "serde")]
 impl<C: AsciiCharset, Rest: AsciiCharset> From<AsciiString<C, Rest>>
-    for serde_str_helpers::DeserBorrowStr<'_>
+    for amplify_serde::DeserBorrowStr<'_>
 {
     #[inline]
     fn from(value: AsciiString<C, Rest>) -> Self {
-        serde_str_helpers::DeserBorrowStr::from(value.s)
+        amplify_serde::DeserBorrowStr::from(value.s)
     }
 }
 
@@ -848,7 +848,7 @@ impl<'de, C: AsciiCharset, Rest: AsciiCharset> serde_core::Deserialize<'de>
     where
         D: serde_core::Deserializer<'de>,
     {
-        let s = serde_str_helpers::DeserBorrowStr::deserialize(deserializer)?;
+        let s = amplify_serde::DeserBorrowStr::deserialize(deserializer)?;
         Self::try_from(s).map_err(serde_core::de::Error::custom)
     }
 }

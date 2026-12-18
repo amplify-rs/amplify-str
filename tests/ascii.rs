@@ -20,9 +20,7 @@
 use core::fmt;
 use core::str::FromStr;
 
-use amplify_str::stringly_conversions::{
-    impl_into_stringly_standard, impl_try_from_stringly_standard,
-};
+use amplify_str::stringly::{impl_into_stringly_standard, impl_try_from_stringly_standard};
 use amplify_str::{
     AlphaLowerNum, AlphaNumUnderscore, AlphaUnderscore, AsciiChar, AsciiCharset, AsciiError,
     AsciiPrintable, AsciiStr, Hex, HexLower, HexUpper, InvalidAsciiChar, astr,
@@ -116,7 +114,7 @@ fn umbrella_alloc_ascii_and_s_macros() {
 #[cfg(feature = "serde")]
 #[test]
 fn umbrella_serde_helpers_and_ascii_roundtrip() {
-    use amplify_str::serde_str_helpers::DeserBorrowStr;
+    use amplify_str::serde::DeserBorrowStr;
     use serde::{Deserialize, Serialize};
 
     let borrowed: AsciiStr<'_, HexLower> = serde_json::from_str("\"0123abcd\"").unwrap();
@@ -129,7 +127,7 @@ fn umbrella_serde_helpers_and_ascii_roundtrip() {
     struct Config<'a> {
         #[serde(borrow)]
         tag: AsciiStr<'a, AlphaUnderscore, AlphaNumUnderscore>,
-        #[serde(with = "amplify_str::serde_str_helpers")]
+        #[serde(with = "amplify_str::serde")]
         port: u16,
     }
 

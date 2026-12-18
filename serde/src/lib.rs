@@ -24,7 +24,7 @@
 //! - [`DeserBorrowStr`]: Wrapper around `Cow<'a, str>` (or `&'a str` without `alloc`) for use
 //!   with `#[serde(try_from = "DeserBorrowStr")]`, borrowing directly from the input whenever
 //!   possible.
-//! - [`serialize`] and [`deserialize`]: Helpers usable with `#[serde(with = "serde_str_helpers")]`
+//! - [`serialize`] and [`deserialize`]: Helpers usable with `#[serde(with = "amplify_serde")]`
 //!   for any type implementing [`Display`](core::fmt::Display) and [`FromStr`].
 
 #![no_std]
@@ -68,7 +68,7 @@ type Inner<'a> = &'a str;
 ///
 /// ```
 /// use serde::Deserialize;
-/// use serde_str_helpers::DeserBorrowStr;
+/// use amplify_serde::DeserBorrowStr;
 ///
 /// #[derive(Deserialize)]
 /// #[serde(try_from = "DeserBorrowStr")]
@@ -367,8 +367,8 @@ impl<'de: 'a, 'a> Deserialize<'de> for DeserBorrowStr<'a> {
 /// Serializes a value as a string using its [`Display`](fmt::Display) implementation without
 /// allocating an intermediate `String`.
 ///
-/// Can be paired with [`deserialize`] via `#[serde(with = "serde_str_helpers")]` or used alone
-/// via `#[serde(serialize_with = "serde_str_helpers::serialize")]`.
+/// Can be paired with [`deserialize`] via `#[serde(with = "amplify_serde")]` or used alone
+/// via `#[serde(serialize_with = "amplify_serde::serialize")]`.
 ///
 /// ## Example
 ///
@@ -377,7 +377,7 @@ impl<'de: 'a, 'a> Deserialize<'de> for DeserBorrowStr<'a> {
 ///
 /// #[derive(Serialize, Deserialize, PartialEq, Debug)]
 /// struct PortConfig {
-///     #[serde(with = "serde_str_helpers")]
+///     #[serde(with = "amplify_serde")]
 ///     port: u16,
 /// }
 ///
@@ -399,8 +399,8 @@ where
 /// Deserializes a value from a string using its [`FromStr`] implementation, borrowing directly
 /// from the input buffer whenever possible via [`DeserBorrowStr`].
 ///
-/// Can be paired with [`serialize`] via `#[serde(with = "serde_str_helpers")]` or used alone
-/// via `#[serde(deserialize_with = "serde_str_helpers::deserialize")]`.
+/// Can be paired with [`serialize`] via `#[serde(with = "amplify_serde")]` or used alone
+/// via `#[serde(deserialize_with = "amplify_serde::deserialize")]`.
 #[inline]
 pub fn deserialize<'de, T, D>(deserializer: D) -> Result<T, D::Error>
 where

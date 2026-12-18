@@ -19,8 +19,8 @@ impl ::core::fmt::Display for HygieneId {
     }
 }
 
-::stringly_conversions::impl_try_from_stringly_standard!(HygieneId);
-::stringly_conversions::impl_into_stringly_standard!(HygieneId);
+::amplify_stringly::impl_try_from_stringly_standard!(HygieneId);
+::amplify_stringly::impl_into_stringly_standard!(HygieneId);
 
 mod nested {
     pub struct Generic<T>(pub T);
@@ -40,8 +40,8 @@ impl ::core::fmt::Display for nested::Generic<u16> {
     }
 }
 
-::stringly_conversions::impl_try_from_stringly_standard!(nested::Generic<u16>);
-::stringly_conversions::impl_into_stringly_standard!(nested::Generic<u16>);
+::amplify_stringly::impl_try_from_stringly_standard!(nested::Generic<u16>);
+::amplify_stringly::impl_into_stringly_standard!(nested::Generic<u16>);
 
 #[test]
 fn macro_hygiene_and_local_types() {
@@ -61,8 +61,8 @@ fn macro_hygiene_and_local_types() {
         }
     }
 
-    ::stringly_conversions::impl_try_from_stringly_standard!(Local);
-    ::stringly_conversions::impl_into_stringly_standard!(Local);
+    ::amplify_stringly::impl_try_from_stringly_standard!(Local);
+    ::amplify_stringly::impl_into_stringly_standard!(Local);
 
     ::core::assert_eq!(
         <HygieneId as ::core::convert::TryFrom<&str>>::try_from("7")
@@ -84,11 +84,11 @@ fn macro_hygiene_and_local_types() {
     );
 }
 
-#[cfg(feature = "serde_str_helpers")]
+#[cfg(feature = "serde")]
 #[test]
 fn serde_integration() {
     #[derive(::serde::Deserialize)]
-    #[serde(try_from = "::stringly_conversions::serde_str_helpers::DeserBorrowStr")]
+    #[serde(try_from = "::amplify_stringly::amplify_serde::DeserBorrowStr")]
     struct DeserNum(u32);
 
     impl ::core::str::FromStr for DeserNum {
@@ -99,7 +99,7 @@ fn serde_integration() {
         }
     }
 
-    ::stringly_conversions::impl_try_from_stringly_standard!(DeserNum);
+    ::amplify_stringly::impl_try_from_stringly_standard!(DeserNum);
 
     let parsed: DeserNum = ::serde_json::from_str("\"1234\"").unwrap();
     ::core::assert_eq!(parsed.0, 1234);

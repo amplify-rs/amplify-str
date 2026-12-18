@@ -1,23 +1,24 @@
 [package]
-name = "serde_str_helpers"
+name = "amplify_stringly"
 version.workspace = true
 authors.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "Helpers for using serde with strings"
-keywords = ["serde", "deserialization", "zero-copy", "no_std", "patterns"]
-categories = ["data-structures", "rust-patterns", "no-std", "no-std::no-alloc"]
+description = "A crate helping to convert to/from various representations of strings."
+keywords = ["macros", "try_from", "string", "no_std", "patterns"]
+categories = ["no-std", "no-std::no-alloc", "rust-patterns"]
 repository.workspace = true
 homepage.workspace = true
 license.workspace = true
 readme = "README.md"
 
 [features]
-default = ["alloc"]
-alloc = ["serde_core/alloc"]
+default = []
+alloc = ["amplify_serde?/alloc"]
+serde = ["dep:amplify_serde"]
 
 [dependencies]
-serde_core = { workspace = true }
+amplify_serde = { workspace = true, optional = true }
 
 [dev-dependencies]
 serde = { workspace = true, features = ["derive"] }

@@ -29,7 +29,7 @@
 //! ## Cargo Features
 //!
 //! - `alloc`: Enables conversions for heap-allocated string types (`String`, `Cow`, `Box`, `Rc`, `Arc`).
-//! - `serde_str_helpers`: Enables conversions with `serde_str_helpers::DeserBorrowStr`.
+//! - `serde`: Enables conversions with `amplify_serde::DeserBorrowStr`.
 
 #![no_std]
 
@@ -37,9 +37,9 @@
 #[doc(hidden)]
 pub extern crate alloc;
 
-#[cfg(feature = "serde_str_helpers")]
+#[cfg(feature = "serde")]
 #[doc(hidden)]
-pub extern crate serde_str_helpers;
+pub extern crate amplify_serde;
 
 /// Implements [`TryFrom<From>`](core::convert::TryFrom) for `$to` in terms of
 /// [`FromStr`](core::str::FromStr), where each `$from` dereferences to `str`.
@@ -54,7 +54,7 @@ pub extern crate serde_str_helpers;
 ///
 /// ```
 /// use core::str::FromStr;
-/// use stringly_conversions::impl_try_from_stringly;
+/// use amplify_stringly::impl_try_from_stringly;
 ///
 /// struct Port(u16);
 ///
@@ -133,16 +133,16 @@ macro_rules! __impl_try_from_stringly_alloc {
     ($type:ty) => {};
 }
 
-#[cfg(feature = "serde_str_helpers")]
+#[cfg(feature = "serde")]
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __impl_try_from_stringly_serde {
     ($type:ty) => {
-        $crate::impl_try_from_stringly!($type, $crate::serde_str_helpers::DeserBorrowStr<'_>,);
+        $crate::impl_try_from_stringly!($type, $crate::amplify_serde::DeserBorrowStr<'_>,);
     };
 }
 
-#[cfg(not(feature = "serde_str_helpers"))]
+#[cfg(not(feature = "serde"))]
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __impl_try_from_stringly_serde {
@@ -166,14 +166,14 @@ macro_rules! __impl_try_from_stringly_serde {
 /// - `Rc<str>`, `Rc<String>`, `Rc<Cow<'_, str>>`
 /// - `Arc<str>`, `Arc<String>`, `Arc<Cow<'_, str>>`
 ///
-/// With the `serde_str_helpers` feature:
-/// - `serde_str_helpers::DeserBorrowStr<'_>`
+/// With the `serde` feature:
+/// - `amplify_serde::DeserBorrowStr<'_>`
 ///
 /// ## Example
 ///
 /// ```
 /// use core::str::FromStr;
-/// use stringly_conversions::impl_try_from_stringly_standard;
+/// use amplify_stringly::impl_try_from_stringly_standard;
 ///
 /// struct Number<T>(T);
 ///
@@ -297,16 +297,16 @@ macro_rules! __impl_into_stringly_alloc {
     ($type:ty) => {};
 }
 
-#[cfg(all(feature = "alloc", feature = "serde_str_helpers"))]
+#[cfg(all(feature = "alloc", feature = "serde"))]
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __impl_into_stringly_serde {
     ($type:ty) => {
-        $crate::impl_into_stringly!($type, $crate::serde_str_helpers::DeserBorrowStr<'_>);
+        $crate::impl_into_stringly!($type, $crate::amplify_serde::DeserBorrowStr<'_>);
     };
 }
 
-#[cfg(not(all(feature = "alloc", feature = "serde_str_helpers")))]
+#[cfg(not(all(feature = "alloc", feature = "serde")))]
 #[doc(hidden)]
 #[macro_export]
 macro_rules! __impl_into_stringly_serde {
@@ -326,7 +326,7 @@ macro_rules! __impl_into_stringly_serde {
 /// - `Box<str>`, `Box<String>`, `Box<Cow<'_, str>>`
 /// - `Rc<str>`, `Rc<String>`, `Rc<Cow<'_, str>>`
 /// - `Arc<str>`, `Arc<String>`, `Arc<Cow<'_, str>>`
-/// - `serde_str_helpers::DeserBorrowStr<'_>` (when `serde_str_helpers` is also enabled)
+/// - `amplify_serde::DeserBorrowStr<'_>` (when `serde` is also enabled)
 #[macro_export]
 macro_rules! impl_into_stringly_standard {
     ($type:ty $(,)?) => {
@@ -417,11 +417,11 @@ mod tests {
         );
     }
 
-    #[cfg(feature = "serde_str_helpers")]
+    #[cfg(feature = "serde")]
     #[test]
-    fn test_serde_str_helpers() {
+    fn test_amplify_serde() {
         assert_eq!(
-            Number::try_from(serde_str_helpers::DeserBorrowStr::from("42"))
+            Number::try_from(amplify_serde::DeserBorrowStr::from("42"))
                 .unwrap()
                 .0,
             42
@@ -444,7 +444,7 @@ mod tests {
         assert_eq!(&**Arc::<Cow<'_, str>>::from(Number(42)), "42");
         assert_eq!(&*String::from(Foo(42u32)), "42");
 
-        #[cfg(feature = "serde_str_helpers")]
-        assert_eq!(serde_str_helpers::DeserBorrowStr::from(Number(42)), "42");
+        #[cfg(feature = "serde")]
+        assert_eq!(amplify_serde::DeserBorrowStr::from(Number(42)), "42");
     }
 }

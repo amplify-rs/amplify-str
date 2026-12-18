@@ -37,7 +37,7 @@
 extern crate alloc;
 
 #[cfg(all(feature = "serde", not(feature = "alloc")))]
-use serde_str_helpers as _;
+use amplify_serde as _;
 
 pub mod charset;
 mod macros;

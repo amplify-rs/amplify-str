@@ -13,10 +13,10 @@
 
 | Crate | Description | Crates.io | Docs |
 | --- | --- | --- | --- |
-| [`amplify_str`](.) | Top-level umbrella crate re-exporting `amplify_ascii`, `stringly_conversions`, optional `serde_str_helpers`, and `s!` | [![crates.io](https://img.shields.io/crates/v/amplify_str.svg)](https://crates.io/crates/amplify_str) | [![Docs](https://docs.rs/amplify_str/badge.svg)](https://docs.rs/amplify_str) |
+| [`amplify_str`](.) | Top-level umbrella crate re-exporting `amplify_ascii`, `amplify_stringly` (as `stringly`), optional `amplify_serde` (as `serde`), and `s!` | [![crates.io](https://img.shields.io/crates/v/amplify_str.svg)](https://crates.io/crates/amplify_str) | [![Docs](https://docs.rs/amplify_str/badge.svg)](https://docs.rs/amplify_str) |
 | [`amplify_ascii`](./ascii) | Zero-unsafe `#![no_std]` `AsciiCharset`, 25 ASCII/subset enums, `AsciiStr`, `astr!`, `AsciiString`, and `ascii!` | [![crates.io](https://img.shields.io/crates/v/amplify_ascii.svg)](https://crates.io/crates/amplify_ascii) | [![Docs](https://docs.rs/amplify_ascii/badge.svg)](https://docs.rs/amplify_ascii) |
-| [`serde_str_helpers`](./serde_str_helpers) | Zero-copy / minimal-allocation `serde` string deserialization and `Display`/`FromStr` helpers | [![crates.io](https://img.shields.io/crates/v/serde_str_helpers.svg)](https://crates.io/crates/serde_str_helpers) | [![Docs](https://docs.rs/serde_str_helpers/badge.svg)](https://docs.rs/serde_str_helpers) |
-| [`stringly_conversions`](./stringly_conversions) | Zero-dependency declarative macros implementing `TryFrom` and `From` across standard string types | [![crates.io](https://img.shields.io/crates/v/stringly_conversions.svg)](https://crates.io/crates/stringly_conversions) | [![Docs](https://docs.rs/stringly_conversions/badge.svg)](https://docs.rs/stringly_conversions) |
+| [`amplify_serde`](./serde) | Zero-copy / minimal-allocation `serde` string deserialization and `Display`/`FromStr` helpers | [![crates.io](https://img.shields.io/crates/v/amplify_serde.svg)](https://crates.io/crates/amplify_serde) | [![Docs](https://docs.rs/amplify_serde/badge.svg)](https://docs.rs/amplify_serde) |
+| [`amplify_stringly`](./stringly) | Zero-dependency declarative macros implementing `TryFrom` and `From` across standard string types | [![crates.io](https://img.shields.io/crates/v/amplify_stringly.svg)](https://crates.io/crates/amplify_stringly) | [![Docs](https://docs.rs/amplify_stringly/badge.svg)](https://docs.rs/amplify_stringly) |
 
 ## Quick Example
 

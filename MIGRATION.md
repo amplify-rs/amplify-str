@@ -8,10 +8,10 @@ This document defines the structured, repository-by-repository adoption plan for
 
 ### 1. Ecosystem Release Order
 
-1. **`amplify-str` workspace** (`amplify_ascii` + `amplify_str` + `serde_str_helpers` + `stringly_conversions`)
+1. **`amplify-str` workspace** (`amplify_ascii` + `amplify_str` + `amplify_serde` + `amplify_stringly`)
 2. **Task 1 — `collections` (`collections-traits`)**: Adopt `amplify_ascii` directly and implement collection traits on homogeneous `AsciiString<C, C>`.
 3. **Task 2 — `confined`**: Replace `charset.rs`, `rstring.rs`, and external `ascii` with `amplify_ascii` and unify bounded strings under `Confined<AsciiString<C, Rest>, MIN, MAX>`.
-4. **Task 3 — `amplify`**: Re-export `amplify_str` (`amplify::str`, `amplify::ascii`) and route `stringly_conversions` / `serde_str_helpers` through `amplify_str`.
+4. **Task 3 — `amplify`**: Re-export `amplify_str` (`amplify::str`, `amplify::ascii`) and route `amplify_stringly` / `amplify_serde` through `amplify_str`.
 5. **Task 4 — `strict-encoding`**: Implement strict encoding/decoding on all 25 `AsciiCharset` enums and generic `Confined<AsciiString<C, Rest>, MIN, MAX>`.
 6. **Task 5 — `strict-types`**: Update charset names/variants, zero-allocation `Ident` validation, `TypedWrite::register_ascii`, and regenerate `Std` / `StrictTypes` STL artifacts.
 7. **Task 6 — Downstream Consumer Crates**: Adopt either directly (`amplify_str` / `amplify_ascii`) or via updated `amplify`.
@@ -111,10 +111,10 @@ This document defines the structured, repository-by-repository adoption plan for
     - `alloc = ["amplify_str/alloc", ...]`
     - `std = ["alloc", "amplify_str/std", ...]`
     - `serde = ["amplify_str/serde", ...]`
-    - `stringly_conversions = ["amplify_str/alloc"]` (or unconditional via `amplify_str::stringly_conversions`).
+    - `stringly_conversions = ["amplify_str/alloc"]` (or unconditional via `amplify_str::stringly`).
 - **`src/lib.rs` & `src/macros.rs`**:
   - Add `pub extern crate amplify_str as str;` and `pub use amplify_str::ascii;`.
-  - Re-export `amplify_str::{astr, stringly_conversions}` unconditionally, `amplify_str::ascii` macro under `alloc` (keeping a single unambiguous `s!` re-export between `collections::s` and `amplify_str::s`), and `amplify_str::serde_str_helpers` under `serde`.
+  - Re-export `amplify_str::{astr, stringly}` unconditionally, `amplify_str::ascii` macro under `alloc` (keeping a single unambiguous `s!` re-export between `collections::s` and `amplify_str::s`), and `amplify_str::serde` under `serde`.
 - **Verification**:
   - `cargo test --no-default-features`
   - `cargo test --all-features`
@@ -168,7 +168,7 @@ amplify_ascii = { version = "0.2", default-features = false }
 ```
 
 ```rust
-use amplify_str::stringly_conversions::impl_try_from_stringly_standard;
+use amplify_str::stringly::impl_try_from_stringly_standard;
 use amplify_str::{AsciiPrintable, AsciiStr, AsciiString, HexLower, ascii, astr, s};
 
 const PREFIX: AsciiStr<'static, HexLower> = astr!("deadbeef", HexLower);

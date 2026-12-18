@@ -21,7 +21,7 @@ Zero-unsafe `#![no_std]` ASCII character sets, borrowed slices, and owned string
 
 - `alloc` *(default)*: Enables `AsciiString`, `FromAsciiError`, and `ascii!`.
 - `std`: Enables `alloc` and forwards `serde_core?/std`.
-- `serde`: Enables `Serialize` and zero-copy `Deserialize` via `serde_core` and `serde_str_helpers`.
+- `serde`: Enables `Serialize` and zero-copy `Deserialize` via `serde_core` and `amplify_serde`.
 
 ## Rust Version
 
