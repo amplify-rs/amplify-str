@@ -3,6 +3,28 @@
 version = 4
 
 [[package]]
+name = "amplify_ascii"
+version = "0.2.0"
+dependencies = [
+ "serde",
+ "serde_core",
+ "serde_json",
+ "serde_str_helpers",
+]
+
+[[package]]
+name = "amplify_str"
+version = "0.2.0"
+dependencies = [
+ "amplify_ascii",
+ "serde",
+ "serde_core",
+ "serde_json",
+ "serde_str_helpers",
+ "stringly_conversions",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"

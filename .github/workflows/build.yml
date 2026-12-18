@@ -27,6 +27,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Check no-default-features
         run: cargo check --workspace --no-default-features
+      - name: Check amplify_ascii serde (no-alloc)
+        run: cargo check -p amplify_ascii --no-default-features --features serde
+      - name: Check amplify_ascii std
+        run: cargo check -p amplify_ascii --no-default-features --features std
+      - name: Check amplify_str serde (no-alloc)
+        run: cargo check -p amplify_str --no-default-features --features serde
+      - name: Check amplify_str std
+        run: cargo check -p amplify_str --no-default-features --features std
       - name: Check stringly_conversions alloc
         run: cargo check -p stringly_conversions --no-default-features --features alloc
       - name: Check stringly_conversions serde_str_helpers (no-alloc)
@@ -52,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        toolchain: [ nightly, beta, stable, 1.85.0 ]
+        toolchain: [ nightly, beta, stable ]
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master

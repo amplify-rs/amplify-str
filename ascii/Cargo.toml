@@ -1,0 +1,30 @@
+[package]
+name = "amplify_ascii"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Safe no_std ASCII character sets, slices, and strings"
+keywords = ["ascii", "charset", "string", "no_std", "validation"]
+categories = ["data-structures", "encoding", "no-std", "no-std::no-alloc", "text-processing"]
+repository.workspace = true
+homepage.workspace = true
+license.workspace = true
+readme = "README.md"
+
+[features]
+default = ["alloc"]
+alloc = ["serde_str_helpers?/alloc"]
+std = ["alloc", "serde_core?/std"]
+serde = ["dep:serde_core", "dep:serde_str_helpers"]
+
+[dependencies]
+serde_core = { workspace = true, optional = true }
+serde_str_helpers = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
