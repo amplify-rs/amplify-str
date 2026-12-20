@@ -3,7 +3,6 @@
 //
 // Written in 2019-2026 by
 //     Dr. Maxim Orlovsky <orlovsky@lnp-bp.org>
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to

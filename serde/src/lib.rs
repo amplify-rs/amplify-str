@@ -2,7 +2,6 @@
 // implementations, type wrappers, derive macros and other language enhancements
 //
 // Written in 2019-2020 by
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to
