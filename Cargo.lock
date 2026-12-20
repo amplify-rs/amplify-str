@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "amplify_ascii"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "amplify_serde",
  "heapless",
@@ -15,7 +15,7 @@ dependencies = [
 
 [[package]]
 name = "amplify_serde"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "serde",
  "serde_core",
@@ -24,7 +24,7 @@ dependencies = [
 
 [[package]]
 name = "amplify_str"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "amplify_ascii",
  "amplify_serde",
@@ -36,7 +36,7 @@ dependencies = [
 
 [[package]]
 name = "amplify_stringly"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "amplify_serde",
  "serde",

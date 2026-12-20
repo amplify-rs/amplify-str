@@ -64,12 +64,12 @@ homepage = "https://github.com/rust-amplify"
 license = "MIT"
 
 [workspace.dependencies]
-amplify_ascii = { version = "0.2.0", path = "ascii", default-features = false }
+amplify_ascii = { version = "0.3.0", path = "ascii", default-features = false }
 serde = { version = "1.0.220", default-features = false }
 serde_core = { version = "1.0.220", default-features = false }
 serde_json = "1.0"
-amplify_serde = { version = "0.2.0", path = "serde", default-features = false }
-amplify_stringly = { version = "0.2.0", path = "stringly", default-features = false }
+amplify_serde = { version = "0.3.0", path = "serde", default-features = false }
+amplify_stringly = { version = "0.3.0", path = "stringly", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
