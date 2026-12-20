@@ -3,7 +3,6 @@
 //
 // Written in 2019-2026 by
 //     Dr. Maxim Orlovsky <orlovsky@lnp-bp.org>
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to
@@ -723,13 +722,28 @@ define_root_ascii_char! {
     }
 }
 
-charset_enum! {
-    /// Printable 7-bit ASCII characters (`0x20..=0x7E`, space through tilde).
-    ///
-    /// Defaults to [`AsciiPrintable::A`] (`0x41`).
-    pub enum AsciiPrintable {
-        /// Space (`' '`, `0x20`).
-        Space = b' ',
+// Keep all 94 graphic characters identical in both enums.
+macro_rules! printable_charsets {
+    ($($variants:tt)*) => {
+        charset_enum! {
+            /// Printable 7-bit ASCII characters (`0x20..=0x7E`, space through tilde).
+            pub enum AsciiPrintable {
+                /// Space (`' '`, `0x20`).
+                Space = b' ',
+                $($variants)*
+            }
+        }
+
+        charset_enum! {
+            /// Graphic ASCII characters (`0x21..=0x7E`, excludes space).
+            pub enum AsciiGraphic {
+                $($variants)*
+            }
+        }
+    };
+}
+
+printable_charsets! {
         /// Exclamation mark (`'!'`, `0x21`).
         Exclamation = b'!',
         /// Double quote (`'"'`, `0x22`).
@@ -919,6 +933,21 @@ charset_enum! {
         BraceClose = b'}',
         /// Tilde (`'~'`, `0x7E`).
         Tilde = b'~',
+}
+
+impl AsciiGraphic {
+    /// Widens a graphic character to printable ASCII.
+    pub const fn to_printable(self) -> AsciiPrintable {
+        match AsciiPrintable::from_byte(self.as_byte()) {
+            Ok(ch) => ch,
+            Err(_) => unreachable!(),
+        }
+    }
+}
+
+impl From<AsciiGraphic> for AsciiPrintable {
+    fn from(ch: AsciiGraphic) -> Self {
+        ch.to_printable()
     }
 }
 
@@ -2797,9 +2826,10 @@ mod tests {
     }
 
     #[test]
-    fn all_25_charsets_exhaustive() {
+    fn all_charsets_exhaustive() {
         verify_charset::<AsciiChar>("AsciiChar", 128);
         verify_charset::<AsciiPrintable>("AsciiPrintable", 95);
+        verify_charset::<AsciiGraphic>("AsciiGraphic", 94);
 
         verify_charset::<Dec>("Dec", 10);
         verify_charset::<DecDot>("DecDot", 11);

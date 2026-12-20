@@ -3,7 +3,6 @@
 //
 // Written in 2019-2026 by
 //     Dr. Maxim Orlovsky <orlovsky@lnp-bp.org>
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to
@@ -20,7 +19,7 @@
 //! ## Re-exports
 //!
 //! - [`ascii`](mod@ascii) (`amplify_ascii`) and root `no_std` ASCII types/macros:
-//!   [`AsciiCharset`], [`AsciiChar`], [`AsciiPrintable`], all 23 restricted ASCII subset enums,
+//!   [`AsciiCharset`], [`AsciiChar`], [`AsciiPrintable`], [`AsciiGraphic`], all 23 restricted ASCII subset enums,
 //!   [`AsciiStr`], [`astr!`], [`InvalidAsciiChar`], and [`AsciiError`].
 //! - [`stringly`](mod@stringly) (`amplify_stringly`): Declarative macros implementing `TryFrom` and
 //!   `From` across standard string representations.

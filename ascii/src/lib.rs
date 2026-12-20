@@ -3,7 +3,6 @@
 //
 // Written in 2019-2026 by
 //     Dr. Maxim Orlovsky <orlovsky@lnp-bp.org>
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to
@@ -18,10 +17,11 @@
 //!
 //! `amplify_ascii` provides a unified generic ASCII model parameterized by [`AsciiCharset`]:
 //!
-//! - [`AsciiChar`] (`0x00..=0x7F`), [`AsciiPrintable`] (`0x20..=0x7E`), and 23 orthogonal
+//! - [`AsciiChar`] (`0x00..=0x7F`), [`AsciiPrintable`] (`0x20..=0x7E`), [`AsciiGraphic`] (`0x21..=0x7E`), and 23 orthogonal
 //!   restricted ASCII subset enums in [`charset`].
 //! - [`AsciiStr<'a, C = AsciiChar, Rest = C>`](AsciiStr) and [`astr!`] for zero-allocation,
 //!   compile-time or runtime validated ASCII slices in allocator-free `#![no_std]` environments.
+//! - The `heapless` feature provides owned, fixed-capacity `HeaplessAscii` without an allocator.
 //! - Zero-allocation `Copy` error types [`InvalidAsciiChar`] and [`AsciiError`].
 #![cfg_attr(
     feature = "alloc",
@@ -40,6 +40,10 @@ extern crate alloc;
 use amplify_serde as _;
 
 pub mod charset;
+#[cfg(feature = "heapless")]
+mod fixed;
+#[cfg(feature = "heapless")]
+pub use fixed::{HeaplessAscii, HeaplessAsciiError};
 mod macros;
 mod str;
 #[cfg(feature = "alloc")]

@@ -14,6 +14,7 @@ readme = "README.md"
 
 [features]
 default = ["alloc"]
+heapless = ["amplify_ascii/heapless"]
 alloc = [
     "amplify_ascii/alloc",
     "amplify_stringly/alloc",
@@ -54,8 +55,8 @@ members = [
 ]
 
 [workspace.package]
-version = "0.2.0"
-authors = ["Martin Habovstiak <martin.habovstiak@gmail.com>"]
+version = "0.3.0"
+authors = ["Dr Maxim Orlovsky <orlovsky@ubideco.org>"]
 edition = "2024"
 rust-version = "1.100.0"
 repository = "https://github.com/rust-amplify/amplify-str"

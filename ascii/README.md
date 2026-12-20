@@ -12,13 +12,14 @@ Zero-unsafe `#![no_std]` ASCII character sets, borrowed slices, and owned string
 
 ## Overview
 
-- **`AsciiCharset` & 25 character-set enums**: `AsciiChar` (`0x00..=0x7F`), `AsciiPrintable` (`0x20..=0x7E`), and 23 orthogonal restricted subsets (`Dec*`, `Hex*`, `Alpha*`, `AlphaUpper*`, `AlphaLower*`, `AlphaNum*`) with O(1) lookup tables.
+- **`AsciiCharset` & 26 character-set enums**: `AsciiChar` (`0x00..=0x7F`), `AsciiPrintable` (`0x20..=0x7E`), `AsciiGraphic` (`0x21..=0x7E`), and 23 orthogonal restricted subsets (`Dec*`, `Hex*`, `Alpha*`, `AlphaUpper*`, `AlphaLower*`, `AlphaNum*`) with O(1) lookup tables.
 - **`AsciiStr<'a, C = AsciiChar, Rest = C>` & `astr!`**: Zero-allocation borrowed ASCII slices validated in `const fn` or at runtime without requiring `alloc`.
 - **`AsciiString<C = AsciiChar, Rest = C>` & `ascii!`** *(feature `alloc`, enabled by default)*: Owned ASCII and restricted-subset strings wrapping `String` with zero-reallocation buffer conversions and safe mutations.
 - **Zero-allocation errors**: `Copy` `InvalidAsciiChar` and `AsciiError`, plus buffer-recovering `FromAsciiError<S>`.
 
 ## Cargo Features
 
+- `heapless` enables `HeaplessAscii<CAP, C, Rest, L>` with inline storage, optional length type `L`, and no allocator requirement.
 - `alloc` *(default)*: Enables `AsciiString`, `FromAsciiError`, and `ascii!`.
 - `std`: Enables `alloc` and forwards `serde_core?/std`.
 - `serde`: Enables `Serialize` and zero-copy `Deserialize` via `serde_core` and `amplify_serde`.

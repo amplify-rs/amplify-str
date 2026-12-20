@@ -3,7 +3,6 @@
 //
 // Written in 2019-2026 by
 //     Dr. Maxim Orlovsky <orlovsky@lnp-bp.org>
-//     Martin Habovstiak <martin.habovstiak@gmail.com>
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this software to
@@ -150,4 +149,22 @@ fn umbrella_serde_helpers_and_ascii_roundtrip() {
             serde_json::from_str(&owned_json).unwrap();
         assert_eq!(decoded, owned);
     }
+}
+
+#[cfg(feature = "heapless")]
+#[test]
+fn heapless_feature_exports_the_same_types_through_both_paths() {
+    use amplify_str::{AsciiGraphic, HeaplessAscii, HeaplessAsciiError, ascii};
+
+    let text = astr!("c++", AsciiGraphic);
+    let name: ascii::HeaplessAscii<3, ascii::AsciiGraphic> = HeaplessAscii::try_from(text).unwrap();
+    assert_eq!(name.as_ascii_str(), text);
+    assert_eq!(
+        HeaplessAscii::<2, AsciiGraphic>::try_from(text),
+        Err(HeaplessAsciiError::Capacity {
+            len: 3,
+            capacity: 2
+        })
+    );
+    assert!(HeaplessAscii::<3, AsciiGraphic>::try_from("c +").is_err());
 }

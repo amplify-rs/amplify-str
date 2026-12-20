@@ -14,11 +14,13 @@ readme = "README.md"
 
 [features]
 default = ["alloc"]
+heapless = ["dep:heapless"]
 alloc = ["amplify_serde?/alloc"]
 std = ["alloc", "serde_core?/std"]
 serde = ["dep:serde_core", "dep:amplify_serde"]
 
 [dependencies]
+heapless = { version = "0.9.4", default-features = false, optional = true }
 serde_core = { workspace = true, optional = true }
 amplify_serde = { workspace = true, optional = true }
 
